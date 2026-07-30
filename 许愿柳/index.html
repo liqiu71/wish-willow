@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>许愿柳 One Wish Willow</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="sandstorm" aria-hidden="true"></div>
+  <div class="bloodprint" aria-hidden="true">CUT THE DARK · NAME THE PRICE · LET THE WILLOW LISTEN · CUT THE DARK · NAME THE PRICE</div>
+  <button class="lang-toggle" id="langToggle" type="button">EN</button>
+  <button class="music-toggle" id="musicToggle" type="button" data-i18n="music">音乐</button>
+
+  <main class="ritual-board">
+    <header class="topline">
+      <div class="brand-mark">WILLOW RITE</div>
+      <div><small data-i18n="eyebrow">今晚只收一个念头</small><h1 data-i18n="title">裂枝许愿仪</h1></div>
+      <div class="meta"><span data-i18n="meta1">单次生效</span><span data-i18n="meta2">不可撤回</span></div>
+    </header>
+
+    <section class="layout">
+      <aside class="copy-block">
+        <span class="red-tag" data-i18n="tag">写下欲望之前，先留一条退路</span>
+        <h2><span data-i18n="headline1"></span><em data-i18n="headline2"></em></h2>
+        <p data-i18n="intro">拆开纸盒，写下心里的那句话。等柳枝发热，再把它交给裂缝判断。</p>
+        <div class="micro-steps">
+          <b>拆封</b><span data-i18n="openStep">让木枝离开纸盒</span>
+          <b>署名</b><span data-i18n="wishStep">把愿望写进右侧表格</span>
+          <b>折枝</b><span data-i18n="breakStep">按住红点直到听见断裂</span>
+        </div>
+        <div class="side-card sigil-card">
+          <strong data-i18n="leftCardTitle">许愿提示</strong>
+          <p data-i18n="leftCardText">越短的愿望，越容易被误读；越贪心的愿望，越容易被听懂。</p>
+        </div>
+      </aside>
+
+      <section class="product-zone" id="productZone">
+        <button class="package-action" id="packageAction" type="button" data-i18n="openPackage">打开包装</button>
+        <div class="package-wrap" id="packageWrap">
+          <img class="package-img" src="./assets/package.png" alt="许愿柳包装" draggable="false" />
+        </div>
+        <div class="willow-stage" id="willowStage">
+          <div class="aura"></div>
+          <div class="willow whole"><img src="./assets/willow.png" alt="许愿柳" draggable="false" /></div>
+          <div class="willow half left"><img src="./assets/willow-left.png" alt="折断的左半许愿柳" draggable="false" /></div>
+          <div class="willow half right"><img src="./assets/willow-right.png" alt="折断的右半许愿柳" draggable="false" /></div>
+          <button class="spark" id="spark" type="button" aria-label="长按折断许愿柳"><span></span></button>
+          <div class="charge-ring" id="chargeRing">0%</div>
+        </div>
+        <p class="hold-note" id="holdNote" data-i18n="holdNote">打开包装后，长按中间红点 3 秒折断</p>
+      </section>
+
+      <form id="wishForm" class="wish-form">
+        <span class="form-no">WISH SLIP</span>
+        <label for="wishInput" data-i18n="label">你的唯一愿望</label>
+        <textarea id="wishInput" maxlength="120" placeholder="给我10万" required></textarea>
+        <div class="counter"><span data-i18n="think">越具体，愿望越准确</span><output id="count">0/120</output></div>
+        <label class="consent-line">
+          <input id="consent" type="checkbox" />
+          <span data-i18n="consent">我明白：愿望一经许下，不可撤销。</span>
+        </label>
+        <button id="submitWish" type="submit" disabled data-i18n="sealWish">写入愿望</button>
+        <div class="side-card form-card">
+          <strong data-i18n="rightCardTitle">使用须知</strong>
+          <p data-i18n="rightCardText">每人最多一个愿望；不得涉及时间操控、复活、永生，或创造更多许愿柳。</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <small data-i18n="resultLabel">裂缝回执 / SIDE EFFECT</small>
+      <p id="reply">等待裂缝开口。</p>
+      <button id="reset" type="button" data-i18n="again">再来一次</button>
+    </section>
+
+    <footer class="ritual-footer">
+      <span data-i18n="footerLeft"></span>
+      <b data-i18n="footerMid">愿望不保证按你的语气理解。</b>
+      <span data-i18n="footerRight">接口位置见 README。</span>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
